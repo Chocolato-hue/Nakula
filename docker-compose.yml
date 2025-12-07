@@ -1,0 +1,14 @@
+version: "3.9"
+
+services:
+  nextjs:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      - .:/app              # Mount local code
+      - /app/node_modules   # Keep container node_modules separate
+    ports:
+      - "3000:3000"         # Map container port to local
+    environment:
+      - NODE_ENV=development
