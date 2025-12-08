@@ -1,5 +1,5 @@
 "use client";
-import { useEffect } from "react";
+
 import { FaWhatsapp } from "react-icons/fa";
 import Image from "next/image";
 import { motion } from "framer-motion";
@@ -8,10 +8,6 @@ import CertificateSection from "@/components/CertificateSection";
 
 
 export default function Home() {
-  useEffect(() => {
-    // scroll to top on page load
-    window.scrollTo(0, 0);
-  }, []);
   return (
     <main className="min-h-screen bg-white text-black">
       {/* Header */}
