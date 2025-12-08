@@ -1,5 +1,6 @@
 "use client";
 
+import { FaWhatsapp } from "react-icons/fa";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import ProductSection from "@/components/ProductSection";
@@ -59,8 +60,24 @@ export default function Home() {
           
           {/* Left Column - Contact */}
           <div className="text-center sm:text-left">
-            <p>Telp: 021-26962069</p>
-            <p>Whatsapp: 0857-2213-3347</p>
+            <p>
+              Telp:{" "}
+              <a href="tel:+622126962069" className="hover:underline">
+                021-26962069
+              </a>
+            </p>
+
+            <p className="flex items-center justify-center sm:justify-start gap-2 mt-2">
+              <FaWhatsapp className="text-green-500" />
+              <a
+                href="https://wa.me/+6285722133347"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:underline"
+              >
+                0857-2213-3347
+              </a>
+            </p>
           </div>
 
           {/* Right Column - Address */}
