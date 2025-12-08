@@ -97,9 +97,6 @@ export default function ProductSection() {
               </div>
             ))}
 
-            {/* Mobile gradient hint */}
-            <div className="sm:hidden absolute top-0 right-0 h-full w-8 bg-gradient-to-l from-slate-950 to-transparent pointer-events-none"></div>
-            <div className="sm:hidden absolute top-0 left-0 h-full w-8 bg-gradient-to-r from-slate-950 to-transparent pointer-events-none"></div>
           </div>
 
           {/* Right Arrow */}
