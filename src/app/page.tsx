@@ -62,7 +62,7 @@ export default function Home() {
           <div className="text-center sm:text-left">
             <p>
               Telp:{" "}
-              <a href="tel:+622126962069" className="hover:underline">
+              <a href="tel:+622126962069" className="text-blue-400 underline">
                 021-26962069
               </a>
             </p>
@@ -73,7 +73,7 @@ export default function Home() {
                 href="https://wa.me/+6285722133347"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:underline"
+                className="text-green-500 underline"
               >
                 0857-2213-3347
               </a>

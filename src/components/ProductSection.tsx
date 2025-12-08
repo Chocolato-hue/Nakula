@@ -16,22 +16,14 @@ export default function ProductSection() {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const [currentIndex, setCurrentIndex] = useState(0);
 
-  const scrollLeft = () => {
-    if (scrollRef.current) scrollRef.current.scrollBy({ left: -320, behavior: "smooth" });
-  };
-
-  const scrollRight = () => {
-    if (scrollRef.current) scrollRef.current.scrollBy({ left: 320, behavior: "smooth" });
-  };
-
-  // Update currentIndex based on scroll position (for mobile dots)
+  // Update currentIndex based on scroll position
   useEffect(() => {
     const el = scrollRef.current;
     if (!el) return;
 
     const handleScroll = () => {
       const scrollLeft = el.scrollLeft;
-      const width = 256 + 24; // w-64 + space-x-6
+      const width = 256 + 24; // w-64 + gap
       const index = Math.round(scrollLeft / width);
       setCurrentIndex(index);
     };
@@ -40,39 +32,64 @@ export default function ProductSection() {
     return () => el.removeEventListener("scroll", handleScroll);
   }, []);
 
+  // Auto-slide carousel
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+
+    const width = 256 + 24;
+    const interval = setInterval(() => {
+      const maxScroll = el.scrollWidth - el.clientWidth;
+      if (el.scrollLeft >= maxScroll) {
+        el.scrollTo({ left: 0, behavior: "smooth" });
+      } else {
+        el.scrollBy({ left: width, behavior: "smooth" });
+      }
+    }, 3000);
+
+    return () => clearInterval(interval);
+  }, []);
+
+  const scrollLeft = () => {
+    if (scrollRef.current) scrollRef.current.scrollBy({ left: -320, behavior: "smooth" });
+  };
+
+  const scrollRight = () => {
+    if (scrollRef.current) scrollRef.current.scrollBy({ left: 320, behavior: "smooth" });
+  };
+
   return (
     <section id="product" className="bg-slate-950 text-slate-200 py-16 px-4 md:px-8">
       <div className="max-w-7xl mx-auto">
-
         {/* Header */}
         <div className="flex flex-col items-center text-center mb-6 gap-1">
-          <h2 className="text-3xl md:text-4xl font-serif text-white">
-            Produk
-          </h2>
+          <h2 className="text-3xl md:text-4xl font-serif text-white">Produk</h2>
 
-          {/* Mobile instructions - 2 baris */}
+          {/* Mobile instructions */}
           <div className="text-gray-300 text-xs sm:hidden leading-snug">
             <p>Ketuk untuk melihat ukuran penuh.</p>
             <p>Geser untuk melihat produk lainnya &rarr;</p>
           </div>
 
-          {/* Desktop instructions - 1 kalimat */}
+          {/* Desktop instructions */}
           <p className="hidden sm:block text-gray-400 text-sm">
             Ketuk untuk melihat ukuran penuh. Gunakan panah kiri/kanan untuk navigasi.
           </p>
         </div>
 
-        {/* Carousel Wrapper */}
+        {/* Carousel */}
         <div className="relative px-12 group">
           {/* Left Arrow */}
           <button
             onClick={scrollLeft}
             className="hidden sm:flex absolute -left-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 items-center justify-center
-                       bg-white border border-gray-200 text-gray-700 rounded-full shadow-lg
-                       hover:bg-gray-100 hover:scale-110 transition-all"
+                      bg-white border border-gray-200 text-gray-700 rounded-full shadow-lg
+                      hover:bg-gray-100 hover:scale-110 transition-all"
             aria-label="Scroll left"
           >
-            ←
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-6 h-6">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+            </svg>
           </button>
 
           {/* Scrollable Products */}
@@ -87,31 +104,28 @@ export default function ProductSection() {
                 className="flex-shrink-0 w-64 sm:w-72 h-52 bg-slate-900 rounded-xl shadow-md cursor-pointer relative overflow-hidden group/card"
                 onClick={() => setActiveIndex(index)}
               >
-                <Image
-                  src={src}
-                  alt={`Product ${index + 1}`}
-                  fill
-                  style={{ objectFit: "contain" }}
-                  className="transition-transform duration-500 group-hover/card:scale-105"
-                />
+                <div className="w-full h-full relative transition-transform duration-500 group-hover/card:scale-105">
+                  <Image src={src} alt={`Product ${index + 1}`} fill style={{ objectFit: "contain" }} />
+                </div>
               </div>
             ))}
-
           </div>
 
           {/* Right Arrow */}
           <button
             onClick={scrollRight}
             className="hidden sm:flex absolute -right-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 items-center justify-center
-                       bg-white border border-gray-200 text-gray-700 rounded-full shadow-lg
-                       hover:bg-gray-100 hover:scale-110 transition-all"
+                      bg-white border border-gray-200 text-gray-700 rounded-full shadow-lg
+                      hover:bg-gray-100 hover:scale-110 transition-all"
             aria-label="Scroll right"
           >
-            →
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-6 h-6">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+            </svg>
           </button>
         </div>
 
-        {/* Mobile dots indicator */}
+        {/* Mobile dots */}
         <div className="flex justify-center mt-3 space-x-1 sm:hidden">
           {products.map((_, i) => (
             <span
@@ -164,9 +178,11 @@ export default function ProductSection() {
 
           <div className="relative w-full max-w-5xl h-[80vh]" onClick={(e) => e.stopPropagation()}>
             <Image
+              key={activeIndex}
               src={products[activeIndex]}
               alt="Product Full Screen"
               fill
+							sizes="(max-width: 640px) 100vw, 18rem"
               style={{ objectFit: "contain" }}
             />
           </div>

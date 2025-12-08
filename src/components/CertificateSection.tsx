@@ -38,6 +38,25 @@ export default function CertificateSection() {
     el.addEventListener("scroll", handleScroll, { passive: true });
     return () => el.removeEventListener("scroll", handleScroll);
   }, []);
+	
+		// 2️⃣ Add this useEffect right after for auto-slide
+	useEffect(() => {
+		const el = scrollRef.current;
+		if (!el) return;
+
+		const width = 288; // card width + gap
+
+		const interval = setInterval(() => {
+			const maxScroll = el.scrollWidth - el.clientWidth;
+			if (el.scrollLeft >= maxScroll) {
+				el.scrollTo({ left: 0, behavior: "smooth" });
+			} else {
+				el.scrollBy({ left: width, behavior: "smooth" });
+			}
+		}, 3000); // slide every 3 seconds
+
+		return () => clearInterval(interval);
+	}, []);
 
   const scrollToIndex = (index: number) => {
     if (!scrollRef.current) return;
@@ -71,15 +90,17 @@ export default function CertificateSection() {
           
           {/* Left Arrow */}
           <button
-            onClick={scrollLeft}
-            className="hidden sm:flex absolute left-0 top-1/2 -translate-y-1/2 z-20 
-                       w-10 h-10 items-center justify-center
-                       bg-black/40 text-white rounded-full shadow-lg 
-                       hover:bg-black/60 hover:scale-110 transition-all"
-            aria-label="Scroll left"
-          >
-            ←
-          </button>
+						onClick={scrollLeft}
+						className="hidden sm:flex absolute left-0 top-1/2 -translate-y-1/2 z-20 
+											w-10 h-10 items-center justify-center
+											bg-black/40 text-white rounded-full shadow-lg 
+											hover:bg-black/60 hover:scale-110 transition-all"
+						aria-label="Scroll left"
+					>
+						<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-6 h-6">
+							<path strokeLinecap="round" strokeLinejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+						</svg>
+					</button>
 
           {/* Scrollable Area */}
           <div
@@ -116,15 +137,17 @@ export default function CertificateSection() {
 
           {/* Right Arrow */}
           <button
-            onClick={scrollRight}
-            className="hidden sm:flex absolute right-0 top-1/2 -translate-y-1/2 z-20 
-                       w-10 h-10 items-center justify-center
-                       bg-black/40 text-white rounded-full shadow-lg 
-                       hover:bg-black/60 hover:scale-110 transition-all"
-            aria-label="Scroll right"
-          >
-            →
-          </button>
+						onClick={scrollRight}
+						className="hidden sm:flex absolute right-0 top-1/2 -translate-y-1/2 z-20 
+											w-10 h-10 items-center justify-center
+											bg-black/40 text-white rounded-full shadow-lg 
+											hover:bg-black/60 hover:scale-110 transition-all"
+						aria-label="Scroll right"
+					>
+						<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-6 h-6">
+							<path strokeLinecap="round" strokeLinejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+						</svg>
+					</button>
         </div>
 
         {/* Mobile dots indicator */}
